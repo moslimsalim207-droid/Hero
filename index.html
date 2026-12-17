@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ارفع موقعك مجاناً — دليلك للاستضافة المجانية في 5 دقائق</title>
+<meta name="description" content="دليل مبسّط للمبتدئين لرفع موقعك على استضافة مجانية: Netlify، Vercel، GitHub Pages، Cloudflare Pages، InfinityFree، Render." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 950:'#040b16', 900:'#071120', 800:'#0b1a2e', 700:'#10253d', 600:'#16324f', 500:'#1e4166' },
+        gold: { 600:'#b8942e', 500:'#d4af37', 400:'#e6c25a', 300:'#f2d98a', 200:'#f9ecc4' }
+      },
+      fontFamily: { cairo: ['Cairo', 'system-ui', 'sans-serif'] },
+      boxShadow: {
+        gold: '0 12px 44px -12px rgba(212,175,55,.5)',
+        soft: '0 20px 60px -20px rgba(0,0,0,.7)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Cairo', system-ui, sans-serif; }
+  section[id] { scroll-margin-top: 84px; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #071120; }
+  ::-webkit-scrollbar-thumb { background: #1e4166; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+  .card-hover { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s, background .35s; }
+  .card-hover:hover { transform: translateY(-7px); }
+
+  @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .float { animation: floatY 6s ease-in-out infinite; }
+
+  @keyframes fadeUp { from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:translateY(0)} }
+  .fade-up { animation: fadeUp .55s cubic-bezier(.2,.8,.2,1) both; }
+  .modal-in { animation: fadeUp .32s cubic-bezier(.2,.8,.2,1) both; }
+
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  .grad-text {
+    background: linear-gradient(90deg,#f2d98a,#d4af37,#b8942e,#f2d98a);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  .glow-bg {
+    background:
+      radial-gradient(700px circle at 50% -10%, rgba(212,175,55,.14), transparent 62%),
+      radial-gradient(500px circle at 90% 20%, rgba(30,65,102,.55), transparent 60%);
+  }
+
+  .step-visual {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(212,175,55,.35), transparent 55%),
+      linear-gradient(135deg, #10253d, #0b1a2e);
+  }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+</style>
+</head>
+
+<body class="bg-navy-950 text-slate-100 antialiased selection:bg-gold-500/30 selection:text-gold-200">
+
+<!-- ===================== HEADER ===================== -->
+<header class="sticky top-0 z-40 border-b border-navy-700/60 bg-navy-950/85 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="#" class="flex items-center gap-2.5 font-black">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 text-lg text-navy-950 shadow-gold">🚀</span>
+      <span class="text-sm sm:text-base">ارفع موقعك <span class="grad-text">مجاناً</span></span>
+    </a>
+
+    <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-300 md:flex">
+      <a href="#hostings" class="transition hover:text-gold-400">الاستضافات</a>
+      <a href="#compare" class="transition hover:text-gold-400">المقارنة</a>
+      <a href="#faq" class="transition hover:text-gold-400">الأسئلة</a>
+    </nav>
+
+    <a href="#hostings" class="rounded-xl bg-gradient-to-l from-gold-600 to-gold-400 px-4 py-2 text-sm font-black text-navy-950 transition hover:brightness-110">
+      ابدأ
+    </a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="glow-bg relative overflow-hidden">
+  <div class="pointer-events-none absolute -top-32 start-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gold-500/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-4xl px-4 py-16 text-center sm:py-24">
+    <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-4 py-1.5 text-[11px] font-bold text-gold-300 sm:text-xs">
+      <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-400"></span>
+      دليل مبسّط للمبتدئين — بدون خبرة سابقة
+    </div>
+
+    <h1 class="text-3xl font-black leading-[1.25] sm:text-5xl md:text-6xl">
+      ارفع موقعك <span class="grad-text">مجاناً</span> في 5 دقائق 🚀
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+      بدون ما تدفع ولا جنيه، اختار استضافة واضغط عليها وشاهد الشرح
+    </p>
+
+    <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href="#hostings"
+         class="w-full rounded-2xl bg-gradient-to-l from-gold-600 to-gold-400 px-9 py-4 text-center font-black text-navy-950 shadow-gold transition hover:brightness-110 active:scale-[.98] sm:w-auto">
+        ابدأ الآن
+      </a>
+      <a href="#compare"
+         class="w-full rounded-2xl border border-navy-600 bg-navy-800/60 px-9 py-4 text-center font-bold text-slate-200 transition hover:border-gold-500/60 hover:text-gold-300 sm:w-auto">
+        قارن الاستضافات
+      </a>
+    </div>
+
+    <!-- Search -->
+    <div class="mx-auto mt-11 max-w-xl">
+      <div class="relative">
+        <svg class="absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search" type="search" autocomplete="off"
+               placeholder="ابحث عن استضافة..."
+               class="w-full rounded-2xl border border-navy-600 bg-navy-800/70 py-4 pe-4 ps-12 text-slate-100 placeholder-slate-500 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25" />
+      </div>
+      <p class="mt-3 text-[11px] text-slate-500 sm:text-xs">
+        اكتب اسم استضافة أو ميزة… مثال: Netlify، PHP، React، مجاني
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-3">
+      <div class="rounded-2xl border border-navy-700 bg-navy-800/50 p-4">
+        <div class="text-xl font-black text-gold-400">6</div>
+        <div class="mt-1 text-[11px] text-slate-400 sm:text-xs">استضافات مجانية</div>
+      </div>
+      <div class="rounded-2xl border border-navy-700 bg-navy-800/50 p-4">
+        <div class="text-xl font-black text-gold-400">5 دقائق</div>
+        <div class="mt-1 text-[11px] text-slate-400 sm:text-xs">وقت النشر</div>
+      </div>
+      <div class="rounded-2xl border border-navy-700 bg-navy-800/50 p-4">
+        <div class="text-xl font-black text-gold-400">0 جنيه</div>
+        <div class="mt-1 text-[11px] text-slate-400 sm:text-xs">التكلفة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOSTING GRID ===================== -->
+<section id="hostings" class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-black sm:text-3xl">اختر <span class="grad-text">استضافتك</span></h2>
+      <p class="mt-2 text-sm text-slate-400">اضغط على أي بطاقة لفتح الشرح الكامل خطوة بخطوة</p>
+    </div>
+
+    <button id="favFilter"
+      class="rounded-xl border border-navy-600 bg-navy-800/60 px-4 py-2.5 text-sm font-bold text-slate-300 transition hover:border-gold-500/60 hover:text-gold-300">
+      ⭐ المفضلة فقط
+    </button>
+  </div>
+
+  <div id="grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+  <p id="empty" class="hidden py-20 text-center text-slate-500">
+    🔍 لا توجد نتائج مطابقة… جرّب كلمة أخرى
+  </p>
+</section>
+
+<!-- ===================== COMPARISON TABLE ===================== -->
+<section id="compare" class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+  <div class="mb-8">
+    <h2 class="text-2xl font-black sm:text-3xl">مقارنة <span class="grad-text">سريعة</span></h2>
+    <p class="mt-2 text-sm text-slate-400">كل الاستضافات مجانية — الفرق في التفاصيل</p>
+  </div>
+
+  <div class="overflow-hidden rounded-3xl border border-navy-700 bg-navy-800/50 shadow-soft">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[760px] text-sm">
+        <thead>
+          <tr class="bg-navy-700/50 text-[12px] font-black text-gold-300">
+            <th class="p-4 text-start">الاستضافة</th>
+            <th class="p-4 text-center">المساحة</th>
+            <th class="p-4 text-center">الباندويث</th>
+            <th class="p-4 text-center">SSL</th>
+            <th class="p-4 text-center">دومين خاص</th>
+            <th class="p-4 text-center">PHP</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="mx-auto max-w-3xl px-4 py-14 sm:py-20">
+  <div class="mb-8 text-center">
+    <h2 class="text-2xl font-black sm:text-3xl">أسئلة <span class="grad-text">شائعة</span></h2>
+    <p class="mt-2 text-sm text-slate-400">كل اللي كنت خايف تسأل عنه 😄</p>
+  </div>
+
+  <div id="faqList" class="space-y-3"></div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="border-t border-navy-700/60 bg-navy-900/60">
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div class="flex flex-col items-center gap-6 text-center">
+      <a href="#" class="flex items-center gap-2.5 font-black">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 text-lg text-navy-950">🚀</span>
+        <span>ارفع موقعك <span class="grad-text">مجاناً</span></span>
+      </a>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
+        <a href="#hostings" class="transition hover:text-gold-400">الاستضافات</a>
+        <a href="#compare" class="transition hover:text-gold-400">المقارنة</a>
+        <a href="#faq" class="transition hover:text-gold-400">الأسئلة</a>
+      </div>
+
+      <p class="max-w-md text-sm leading-relaxed text-slate-400">
+        صُنع بحب للمطورين السودانيين 💛🇸🇩
+      </p>
+
+      <p class="text-[11px] text-slate-600">
+        جميع العلامات التجارية مملوكة لأصحابها — نحن دليل تعليمي فقط.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== MODAL ===================== -->
+<div id="modal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" data-close></div>
+  <div class="absolute inset-0 overflow-y-auto p-3 sm:p-6">
+    <div id="modalBody" class="modal-in mx-auto my-4 w-full max-w-3xl overflow-hidden rounded-3xl border border-navy-600 bg-navy-800 shadow-soft sm:my-8"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   1) DATA
+   ============================================================ */
+
+// ⬇️ استبدل هذا بمعرّف فيديو اليوتيوب الخاص بك لكل استضافة
+const VIDEO_PLACEHOLDER = 'dQw4w9WgXcQ';
+
+const HOSTINGS = [
+  {
+    id: 'netlify',
+    name: 'Netlify',
+    logo: 'netlify.com',
+    site: 'https://www.netlify.com',
+    rating: 4.9,
+    tag: 'الأسهل',
+    best: 'للمبتدئين — سحب وإفلات',
+    video: VIDEO_PLACEHOLDER,
+    info: { space: '100 GB', bandwidth: '100 GB / شهر', domain: 'اسمك.netlify.app', ssl: 'مجاني تلقائي' },
+    customDomain: true, php: false,
+    pros: [
+      'سحب وإفلات مباشر بدون أي أوامر',
+      'نشر تلقائي عند الربط مع GitHub',
+      'شهادة SSL مجانية تلقائية',
+      'معاينة فورية لكل عملية نشر'
+    ],
+    cons: [
+      'حد الباندويث 100GB شهرياً',
+      'لا يدعم PHP أو قواعد بيانات'
+    ],
+    steps: [
+      { t: 'أنشئ حسابك', d: 'افتح netlify.com واضغط Sign up، ثم أكمل بحساب GitHub أو Google أو بريدك الإلكتروني.' },
+      { t: 'ارفع ملفات موقعك', d: 'من لوحة التحكم اسحب مجلد مشروعك (الذي يحتوي index.html) وأفلته في صفحة Deploys.' },
+      { t: 'انشر الموقع (Deploy)', d: 'Netlify يبني موقعك تلقائياً خلال ثوانٍ، وسترى حالة النشر تصبح Published.' },
+      { t: 'انسخ الرابط', d: 'ستحصل على رابط مثل your-site.netlify.app — انسخه من أعلى الصفحة.' },
+      { t: 'شارك موقعك', d: 'شارك الرابط مع أصدقائك، ويمكنك لاحقاً ربط دومين خاص من Domain settings.' }
+    ]
+  },
+
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    logo: 'vercel.com',
+    site: 'https://vercel.com',
+    rating: 4.8,
+    tag: 'الأفضل لـ React',
+    best: 'لمشاريع React و Next.js',
+    video: VIDEO_PLACEHOLDER,
+    info: { space: '100 GB', bandwidth: '100 GB / شهر', domain: 'اسمك.vercel.app', ssl: 'مجاني تلقائي' },
+    customDomain: true, php: false,
+    pros: [
+      'أفضل تجربة مع Next.js و React',
+      'نشر تلقائي من GitHub',
+      'معاينة مستقلة لكل Pull Request',
+      'شبكة CDN عالمية سريعة جداً'
+    ],
+    cons: [
+      'الاستخدام التجاري يحتاج خطة مدفوعة',
+      'لا يدعم PHP'
+    ],
+    steps: [
+      { t: 'أنشئ حسابك', d: 'افتح vercel.com واضغط Sign Up، ويفضّل الدخول بحساب GitHub لتسهيل الربط.' },
+      { t: 'ارفع ملفات موقعك', d: 'اضغط Add New → Project، ثم اختر مستودع GitHub أو اسحب مجلد المشروع يدوياً.' },
+      { t: 'انشر الموقع (Deploy)', d: 'اضغط Deploy وانتظر دقيقة — Vercel يبني مشروعك تلقائياً (npm install + build).' },
+      { t: 'انسخ الرابط', d: 'بعد الانتهاء ستحصل على رابط دائم مثل your-project.vercel.app.' },
+      { t: 'شارك موقعك', d: 'شارك الرابط، ويمكنك إضافة دومين خاص من Settings → Domains.' }
+    ]
+  },
+
+  {
+    id: 'github',
+    name: 'GitHub Pages',
+    logo: 'github.com',
+    site: 'https://pages.github.com',
+    rating: 4.7,
+    tag: 'مجاني للأبد',
+    best: 'لمشاريعك الثابتة — للأبد',
+    video: VIDEO_PLACEHOLDER,
+    info: { space: '1 GB', bandwidth: '100 GB / شهر', domain: 'اسمك.github.io', ssl: 'مجاني تلقائي' },
+    customDomain: true, php: false,
+    pros: [
+      'مجاني للأبد وبدون بطاقة بنكية',
+      'مرتبط مباشرة بمستودع GitHub',
+      'SSL تلقائي لكل المواقع',
+      'مثالي للبورتفوليو والمشاريع الثابتة'
+    ],
+    cons: [
+      'المساحة 1GB فقط',
+      'بدون خادم خلفي أو PHP',
+      'النشر قد يتأخر دقيقة أو دقيقتين'
+    ],
+    steps: [
+      { t: 'أنشئ حسابك', d: 'سجّل في github.com — إن كان لديك حساب فأنت جاهز فوراً.' },
+      { t: 'ارفع ملفات موقعك', d: 'أنشئ مستودعاً جديداً باسم your-username.github.io ثم ارفع ملفات الموقع.' },
+      { t: 'فعّل النشر', d: 'من Settings → Pages اختر الفرع main والمجلد / (root) ثم اضغط Save.' },
+      { t: 'انسخ الرابط', d: 'انتظر دقيقة، ثم افتح https://your-username.github.io — هذا رابطك الدائم.' },
+      { t: 'شارك موقعك', d: 'شارك الرابط، ولربط دومين خاص أضف CNAME من Settings → Pages.' }
+    ]
+  },
+
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare Pages',
+    logo: 'cloudflare.com',
+    site: 'https://pages.cloudflare.com',
+    rating: 4.8,
+    tag: 'الأسرع',
+    best: 'للأداء والسرعة القصوى',
+    video: VIDEO_PLACEHOLDER,
+    info: { space: 'غير محدود (500 نشر/شهر)', bandwidth: 'غير محدود', domain: 'اسمك.pages.dev', ssl: 'مجاني تلقائي' },
+    customDomain: true, php: false,
+    pros: [
+      'باندويث غير محدود تماماً',
+      'أسرع شبكة CDN في العالم',
+      'يدعم Pages Functions (خادم خفيف)',
+      'حماية Cloudflare مدمجة مجاناً'
+    ],
+    cons: [
+      'حد 500 عملية نشر شهرياً',
+      'لا يدعم PHP',
+      'لوحة التحكم معقدة قليلاً للمبتدئ'
+    ],
+    steps: [
+      { t: 'أنشئ حسابك', d: 'افتح dash.cloudflare.com واضغط Sign Up ببريدك الإلكتروني.' },
+      { t: 'ارفع ملفات موقعك', d: 'من القائمة اختر Workers & Pages → Create → Pages → Upload assets، ثم اسحب مجلد الموقع.' },
+      { t: 'انشر الموقع', d: 'أعطِ المشروع اسماً ثم اضغط Deploy site وانتظر ثوانٍ.' },
+      { t: 'انسخ الرابط', d: 'ستحصل على رابط مثل your-project.pages.dev.' },
+      { t: 'شارك موقعك', d: 'شارك الرابط، ويمكنك ربط دومين خاص من Custom domains.' }
+    ]
+  },
+
+  {
+    id: 'infinityfree',
+    name: 'InfinityFree',
+    logo: 'infinityfree.com',
+    site: 'https://infinityfree.com',
+    rating: 4.4,
+    tag: 'يدعم PHP',
+    best: 'لمواقع PHP + MySQL',
+    video: VIDEO_PLACEHOLDER,
+    info: { space: 'غير محدود', bandwidth: 'غير محدود', domain: 'اسمك.epizy.com + دومين خاص', ssl: 'مجاني تلقائي' },
+    customDomain: true, php: true,
+    pros: [
+      'يدعم PHP وإصدارات MySQL',
+      'مساحة وباندويث غير محدود',
+      'مدير ملفات ولوحة تحكم cPanel',
+      'مجاني بدون إعلانات إجبارية'
+    ],
+    cons: [
+      'أبطأ من شبكات الـ CDN',
+      'قد يظهر تحقق أمان للزوار أحياناً',
+      'بدون دعم فني سريع'
+    ],
+    steps: [
+      { t: 'أنشئ حسابك', d: 'افتح infinityfree.com واضغط Sign Up وأكمل التسجيل ببريدك.' },
+      { t: 'ارفع ملفات موقعك', d: 'من لوحة التحكم افتح Online File Manager ثم ارفع ملفات PHP إلى مجلد htdocs.' },
+      { t: 'أنشئ قاعدة البيانات', d: 'من MySQL Databases أنشئ قاعدة بيانات جديدة واربطها بملف config في موقعك.' },
+      { t: 'انسخ الرابط', d: 'رابطك سيكون مثل your-site.epizy.com — انسخه من لوحة التحكم.' },
+      { t: 'شارك موقعك', d: 'شارك الرابط، ويمكنك ربط دومين خاص من Addon Domains.' }
+    ]
+  },
+
+  {
+    id: 'render',
+    name: 'Render',
+    logo: 'render.com',
+    site: 'https://render.com',
+    rating: 4.5,
+    tag: 'Backend مجاني',
+    best: 'للواجهات الخلفية والـ APIs',
+    video: VIDEO_PLACEHOLDER,
+    info: { space: '100 GB (مواقع ثابتة)', bandwidth: '100 GB / شهر', domain: 'اسمك.onrender.com', ssl: 'مجاني تلقائي' },
+    customDomain: true, php: false,
+    pros: [
+      'استضافة خلفية مجانية (Node, Python, Go…)',
+      'قواعد بيانات PostgreSQL مجانية',
+      'نشر تلقائي من GitHub',
+      'SSL تلقائي لكل الخدمات'
+    ],
+    cons: [
+      'الخدمة المجانية "تنام" بعد 15 دقيقة خمول',
+      'أول طلب بعد النوم يكون بطيئاً',
+      'لا يدعم PHP'
+    ],
+    steps: [
+      { t: 'أنشئ حسابك', d: 'افتح render.com واضغط Sign Up ثم اربط حساب GitHub.' },
+      { t: 'ارفع ملفات موقعك', d: 'اضغط New + → Static Site (أو Web Service) واختر مستودعك من GitHub.' },
+      { t: 'اضبط النشر', d: 'حدّد أمر البناء (npm run build) ومجلد النشر (dist) ثم اضغط Create.' },
+      { t: 'انسخ الرابط', d: 'بعد انتهاء البناء ستحصل على رابط مثل your-app.onrender.com.' },
+      { t: 'شارك موقعك', d: 'شارك الرابط، ولاحظ أن الخدمة المجانية تنام بعد الخمول — هذا طبيعي.' }
+    ]
+  }
+];
+
+/* ============================================================
+   2) ICONS
+   ============================================================ */
+const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+  stroke-linecap="round" stroke-linejoin="round" class="h-full w-full">${p}</svg>`;
+
+const STEP_ICONS = [
+  svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>'),
+  svg('<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>'),
+  svg('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
+  svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>')
+];
+
+const CHECK = svg('<polyline points="20 6 9 17 4 12"/>');
+const CROSS = svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>');
+
+/* ============================================================
+   3) STATE + HELPERS
+   ============================================================ */
+const STORAGE_KEY = 'favHostings_v1';
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { favs = []; }
+
+let currentQuery = '';
+let favOnly = false;
+
+const logoSrc = (domain) => `https://logo.clearbit.com/${domain}`;
+const logoFallback = (name) =>
+  `this.onerror=null;this.src='https://placehold.co/96x96/0b1a2e/d4af37?text=${encodeURIComponent(name.charAt(0))}&font=roboto';`;
+
+function starHTML(rating) {
+  const full = Math.round(rating);
+  let out = '';
+  for (let i = 0; i < 5; i++) {
+    out += `<span class="${i < full ? 'text-gold-400' : 'text-navy-500'}">★</span>`;
+  }
+  return out;
+}
+
+function saveFavs() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(favs)); } catch (e) {}
+}
+
+/* ============================================================
+   4) RENDER CARDS
+   ============================================================ */
+function cardHTML(h) {
+  const isFav = favs.includes(h.id);
+  return `
+  <article data-id="${h.id}"
+    class="card-hover group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-navy-700 bg-navy-800/60 p-6 hover:border-gold-500/50 hover:bg-navy-800 hover:shadow-gold">
+
+    <div class="pointer-events-none absolute -top-16 -end-16 h-36 w-36 rounded-full bg-gold-500/0 blur-2xl transition duration-500 group-hover:bg-gold-500/10"></div>
+
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-inner">
+        <img src="${logoSrc(h.logo)}" alt="${h.name}" loading="lazy" class="h-full w-full object-contain"
+             onerror="${logoFallback(h.name)}" />
+      </div>
+
+      <button data-fav="${h.id}" aria-label="أضف للمفضلة"
+        class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-navy-600 bg-navy-900/70 text-base transition hover:scale-110 hover:border-gold-500/60 ${isFav ? 'text-gold-400' : 'text-slate-500'}">
+        ${isFav ? '★' : '☆'}
+      </button>
+    </div>
+
+    <h3 class="mt-4 text-lg font-black">${h.name}</h3>
+
+    <div class="mt-1.5 flex items-center gap-2 text-xs">
+      <span class="tracking-tight">${starHTML(h.rating)}</span>
+      <span class="font-bold text-slate-400">${h.rating.toFixed(1)}</span>
+    </div>
+
+    <div class="mt-3.5 flex flex-wrap gap-2">
+      <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300">مجاني 100%</span>
+      <span class="rounded-full bg-gold-500/15 px-3 py-1 text-[11px] font-bold text-gold-300">${h.tag}</span>
+    </div>
+
+    <p class="mt-3.5 flex-1 text-sm leading-relaxed text-slate-400">
+      <span class="text-slate-500">الأفضل لـ:</span> ${h.best}
+    </p>
+
+    <button class="mt-5 w-full rounded-xl bg-navy-700 py-3 text-sm font-bold text-gold-300 transition group-hover:bg-gradient-to-l group-hover:from-gold-600 group-hover:to-gold-400 group-hover:text-navy-950">
+      شاهد الشرح
+    </button>
+  </article>`;
+}
+
+function renderCards() {
+  const grid = document.getElementById('grid');
+  const q = currentQuery.trim().toLowerCase();
+
+  let list = HOSTINGS.filter((h) => {
+    if (!q) return true;
+    const hay = `${h.name} ${h.best} ${h.tag} ${h.id} مجاني php react`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (favOnly) list = list.filter((h) => favs.includes(h.id));
+
+  grid.innerHTML = list.map(cardHTML).join('');
+  document.getElementById('empty').classList.toggle('hidden', list.length > 0);
+}
+
+/* ============================================================
+   5) RENDER TABLE
+   ============================================================ */
+function yes() {
+  return `<span class="mx-auto grid h-7 w-7 place-items-center rounded-lg bg-emerald-500/15 p-1.5 text-emerald-300">${CHECK}</span>`;
+}
+function no() {
+  return `<span class="mx-auto grid h-7 w-7 place-items-center rounded-lg bg-rose-500/15 p-1.5 text-rose-400">${CROSS}</span>`;
+}
+
+function renderTable() {
+  document.getElementById('tableBody').innerHTML = HOSTINGS.map((h) => `
+    <tr class="border-t border-navy-700/70 transition hover:bg-navy-700/25">
+      <td class="p-4">
+        <div class="flex items-center gap-3">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/95 p-1.5">
+            <img src="${logoSrc(h.logo)}" alt="${h.name}" loading="lazy" class="h-full w-full object-contain"
+                 onerror="${logoFallback(h.name)}" />
+          </span>
+          <span class="font-bold">${h.name}</span>
+        </div>
+      </td>
+      <td class="p-4 text-center text-slate-300">${h.info.space}</td>
+      <td class="p-4 text-center text-slate-300">${h.info.bandwidth}</td>
+      <td class="p-4 text-center">${yes()}</td>
+      <td class="p-4 text-center">${h.customDomain ? yes() : no()}</td>
+      <td class="p-4 text-center">${h.php ? yes() : no()}</td>
+    </tr>
+  `).join('');
+}
+
+/* ============================================================
+   6) MODAL
+   ============================================================ */
+function infoTile(label, value) {
+  return `
+    <div class="rounded-2xl border border-navy-700 bg-navy-900/60 p-4 text-center">
+      <div class="text-[11px] font-bold text-slate-500">${label}</div>
+      <div class="mt-1.5 text-[13px] font-bold leading-snug text-gold-300">${value}</div>
+    </div>`;
+}
+
+function modalHTML(h) {
+  const steps = h.steps.map((s, i) => `
+    <div class="flex gap-4 rounded-2xl border border-navy-700 bg-navy-900/50 p-4 transition hover:border-gold-500/40">
+      <!-- "الصورة" التوضيحية للخطوة -->
+      <div class="step-visual grid h-16 w-16 shrink-0 place-items-center rounded-2xl p-3.5 text-gold-300 shadow-inner">
+        ${STEP_ICONS[i]}
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[11px] font-black text-gold-400">الخطوة ${i + 1}</div>
+        <h4 class="mt-0.5 font-black text-slate-100">${s.t}</h4>
+        <p class="mt-1 text-sm leading-relaxed text-slate-400">${s.d}</p>
+      </div>
+    </div>`).join('');
+
+  const pros = h.pros.map((p) => `
+    <li class="flex items-start gap-2 text-sm text-slate-300">
+      <span class="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-emerald-500/20 p-0.5 text-emerald-300">${CHECK}</span>
+      <span>${p}</span>
+    </li>`).join('');
+
+  const cons = h.cons.map((c) => `
+    <li class="flex items-start gap-2 text-sm text-slate-300">
+      <span class="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-rose-500/20 p-0.5 text-rose-400">${CROSS}</span>
+      <span>${c}</span>
+    </li>`).join('');
+
+  return `
+  <!-- Header -->
+  <div class="relative border-b border-navy-700 bg-gradient-to-l from-navy-800 to-navy-900 p-5 sm:p-6">
+    <div class="flex items-start gap-4">
+      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-inner">
+        <img src="${logoSrc(h.logo)}" alt="${h.name}" class="h-full w-full object-contain" onerror="${logoFallback(h.name)}" />
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <h3 class="text-xl font-black sm:text-2xl">${h.name}</h3>
+        <div class="mt-1 flex flex-wrap items-center gap-2 text-xs">
+          <span class="tracking-tight">${starHTML(h.rating)}</span>
+          <span class="font-bold text-slate-400">${h.rating.toFixed(1)}</span>
+          <span class="rounded-full bg-gold-500/15 px-2.5 py-0.5 text-[11px] font-bold text-gold-300">${h.tag}</span>
+        </div>
+      </div>
+
+      <button data-close aria-label="إغلاق"
+        class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-navy-600 bg-navy-900/70 p-2.5 text-slate-300 transition hover:border-gold-500/60 hover:text-gold-400">
+        ${CROSS}
+      </button>
+    </div>
+  </div>
+
+  <div class="space-y-6 p-5 sm:p-6">
+
+    <!-- Video -->
+    <div class="overflow-hidden rounded-2xl border border-navy-700 bg-black">
+      <div class="aspect-video">
+        <iframe class="h-full w-full" src="https://www.youtube.com/embed/${h.video}?rel=0"
+          title="شرح ${h.name}" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- Info box -->
+    <div>
+      <h4 class="mb-3 text-base font-black text-slate-100">📋 المعلومات الأساسية</h4>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        ${infoTile('المساحة', h.info.space)}
+        ${infoTile('الباندويث', h.info.bandwidth)}
+        ${infoTile('الدومين', h.info.domain)}
+        ${infoTile('SSL', h.info.ssl)}
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div>
+      <h4 class="mb-3 text-base font-black text-slate-100">🪜 خطوات النشر</h4>
+      <div class="space-y-3">${steps}</div>
+    </div>
+
+    <!-- Pros / Cons -->
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] p-5">
+        <h5 class="mb-3 flex items-center gap-2 font-black text-emerald-300">
+          <span class="grid h-6 w-6 place-items-center rounded-lg bg-emerald-500/20 p-1">${CHECK}</span>
+          المميزات
+        </h5>
+        <ul class="space-y-2.5">${pros}</ul>
+      </div>
+
+      <div class="rounded-2xl border border-rose-500/20 bg-rose-500/[0.06] p-5">
+        <h5 class="mb-3 flex items-center gap-2 font-black text-rose-300">
+          <span class="grid h-6 w-6 place-items-center rounded-lg bg-rose-500/20 p-1">${CROSS}</span>
+          العيوب
+        </h5>
+        <ul class="space-y-2.5">${cons}</ul>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a href="${h.site}" target="_blank" rel="noopener noreferrer"
+       class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-gold-600 to-gold-400 py-4 text-center text-base font-black text-navy-950 shadow-gold transition hover:brightness-110 active:scale-[.99]">
+      اذهب للموقع الرسمي
+      <span class="text-lg">↗️</span>
+    </a>
+
+    <p class="text-center text-[11px] text-slate-500">
+      الرابط يفتح في نافذة جديدة — سجّل حسابك وابدأ النشر فوراً
+    </p>
+  </div>`;
+}
+
+const modalEl = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+
+function openModal(id) {
+  const h = HOSTINGS.find((x) => x.id === id);
+  if (!h) return;
+
+  modalBody.innerHTML = modalHTML(h);
+  modalEl.classList.remove('hidden');
+  document.documentElement.style.overflow = 'hidden';
+  modalBody.scrollIntoView({ block: 'start' });
+}
+
+function closeModal() {
+  modalEl.classList.add('hidden');
+  modalBody.innerHTML = ''; // لإيقاف الفيديو
+  document.documentElement.style.overflow = '';
+}
+
+/* ============================================================
+   7) FAQ
+   ============================================================ */
+const FAQS = [
+  {
+    q: 'هل مجاني للأبد؟',
+    a: 'نعم — الخطط المجانية في Netlify و Vercel و GitHub Pages و Cloudflare Pages مجانية للأبد وبدون بطاقة بنكية. Render يمنحك موارد مجانية شهرياً قد تتغير شروطها، و InfinityFree مجاني بالكامل. الأفضل دائماً مراجعة صفحة الأسعار الرسمية قبل الاعتماد الكامل على الخدمة.'
+  },
+  {
+    q: 'هل الرابط المجاني يكفي؟',
+    a: 'الرابط المجاني مثل your-site.netlify.app أو your-name.github.io يكفي تماماً للمشاريع الشخصية والبورتفوليو والمشاريع الدراسية. إذا أردت مظهراً أكثر احترافية (مثل yourname.com) يمكنك ربط دومين خاص مجاناً في كل الاستضافات الست الموجودة في الدليل.'
+  },
+  {
+    q: 'كيف أربط دومين خاص؟',
+    a: 'من لوحة التحكم اختر Domain settings أو Custom domains، أضف دومينك، ثم عدّل سجلات DNS عند مزوّد الدومين (عادة CNAME إلى الرابط الذي تعطيك إياه الاستضافة، أو A record لعنوان IP). بعد انتشار DNS — من دقائق إلى 24 ساعة — سيُفعَّل SSL تلقائياً.'
+  },
+  {
+    q: 'هل بيحذفوا موقعي إذا ما استخدمته؟',
+    a: 'في الغالب لا. GitHub Pages قد توقف النشر إذا خالفت شروط الاستخدام (مثل المحتوى المخالف أو الاستخدام التجاري المفرط). Render تُوقف الخدمة المجانية مؤقتاً بعد 15 دقيقة خمول لكنها تعود عند أول طلب. مواقعك تبقى محفوظة ويمكنك إعادة نشرها في أي وقت.'
+  },
+  {
+    q: 'هل أحتاج خبرة في البرمجة؟',
+    a: 'لا تحتاج خبرة متقدمة. كل ما تحتاجه هو معرفة أساسيات HTML و CSS، وملف index.html جاهز. النشر نفسه يتم بالسحب والإفلات أو بربط مستودع GitHub — بدون أوامر طرفية. وإذا كنت تستخدم React أو Next.js فـ Vercel يتولى كل شيء تلقائياً.'
+  }
+];
+
+function renderFAQ() {
+  document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+    <details class="group rounded-2xl border border-navy-700 bg-navy-800/50 transition hover:border-gold-500/40 open:border-gold-500/50 open:bg-navy-800">
+      <summary class="flex items-center justify-between gap-4 p-5">
+        <span class="flex items-start gap-3 text-sm font-bold text-slate-100 sm:text-base">
+          <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gold-500/15 text-[11px] font-black text-gold-400">${i + 1}</span>
+          ${f.q}
+        </span>
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-navy-600 bg-navy-900/60 text-gold-400 transition group-open:rotate-45 group-open:border-gold-500/60">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="h-4 w-4">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </span>
+      </summary>
+      <div class="border-t border-navy-700/70 px-5 pb-5 pt-4">
+        <p class="text-sm leading-relaxed text-slate-400">${f.a}</p>
+      </div>
+    </details>
+  `).join('');
+}
+
+/* ============================================================
+   8) EVENTS
+   ============================================================ */
+
+// Grid clicks (fav + open modal)
+document.getElementById('grid').addEventListener('click', (e) => {
+  const favBtn = e.target.closest('[data-fav]');
+  if (favBtn) {
+    e.stopPropagation();
+    const id = favBtn.dataset.fav;
+    if (favs.includes(id)) favs = favs.filter((x) => x !== id);
+    else favs.push(id);
+    saveFavs();
+    renderCards();
+    return;
+  }
+
+  const card = e.target.closest('[data-id]');
+  if (card) openModal(card.dataset.id);
+});
+
+// Close modal
+modalEl.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close]')) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) closeModal();
+});
+
+// Search
+document.getElementById('search').addEventListener('input', (e) => {
+  currentQuery = e.target.value;
+  renderCards();
+});
+
+// Favorites filter
+const favFilterBtn = document.getElementById('favFilter');
+favFilterBtn.addEventListener('click', () => {
+  favOnly = !favOnly;
+  favFilterBtn.classList.toggle('border-gold-500/70', favOnly);
+  favFilterBtn.classList.toggle('bg-gold-500/15', favOnly);
+  favFilterBtn.classList.toggle('text-gold-300', favOnly);
+  favFilterBtn.textContent = favOnly ? '⭐ عرض الكل' : '⭐ المفضلة فقط';
+  renderCards();
+});
+
+/* ============================================================
+   9) INIT
+   ============================================================ */
+renderCards();
+renderTable();
+renderFAQ();
+</script>
+</body>
+</html>
